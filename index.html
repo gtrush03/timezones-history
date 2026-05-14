@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>A Brief History of Time Zones</title>
+  <meta name="description" content="How the world went from the height of the sun to a grid of 24 zones — and why a missed train in 1876 helped get us there.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="A Brief History of Time Zones">
+  <meta property="og:description" content="From local noon to GMT to UTC — a small museum of how we agreed on what time it is.">
+  <meta property="og:image" content="/assets/world-1880.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0:#f4ede0;
+      --bg1:#f9f6ef;
+      --bg2:#fffefe;
+      --ink0:#1c2a3a;
+      --ink1:#3c4753;
+      --ink-mute:#7d8285;
+      --line:#d4d0c7;
+      --line-strong:#b3b3ae;
+      --accent:#c2451f;
+      --accent-soft:#e0aa93;
+      --display:'Fraunces', 'Times New Roman', serif;
+      --body:'Source Serif 4', Georgia, serif;
+      --mono:'JetBrains Mono', ui-monospace, monospace;
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:var(--bg0); color:var(--ink0);
+      font-family:var(--body);
+      font-size:clamp(16px, 0.4vw + 14.5px, 19px);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+      position:relative;
+    }
+    /* faint chart paper background lines */
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(28,42,58,.035) 0 1px, transparent 1px 80px),
+        repeating-linear-gradient(0deg, rgba(28,42,58,.020) 0 1px, transparent 1px 80px);
+      opacity:.7;
+    }
+    .narrow { max-width:680px; margin:0 auto; padding:0 clamp(20px, 5vw, 32px); position:relative; z-index:2; }
+    .wide   { max-width:1100px; margin:0 auto; padding:0 clamp(20px, 5vw, 32px); position:relative; z-index:2; }
+
+    /* ───── NAV ───── */
+    nav.top {
+      position:fixed; top:0; left:0; right:0; z-index:50;
+      padding:14px clamp(20px, 5vw, 32px);
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      background:color-mix(in srgb, var(--bg0) 88%, transparent);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    nav.top .brand {
+      font-family:var(--display); font-weight:500;
+      color:var(--ink0); text-decoration:none;
+      font-size:16px; letter-spacing:-0.01em;
+      display:inline-flex; align-items:baseline; gap:8px;
+    }
+    nav.top .brand .sun { color:var(--accent); font-size:18px; }
+    nav.top .meta {
+      font-family:var(--mono); font-size:10.5px; letter-spacing:.20em;
+      text-transform:uppercase; color:var(--ink-mute);
+    }
+    nav.top .meta b { color:var(--accent); font-weight:500; }
+    @media (max-width:560px){ nav.top .meta{ display:none; } }
+
+    /* ───── HERO ───── */
+    .hero {
+      position:relative; min-height:100vh; display:flex; flex-direction:column;
+      justify-content:flex-end; padding:120px 0 64px; overflow:hidden;
+    }
+    .hero-bg { position:absolute; inset:0; z-index:0; }
+    .hero-bg img {
+      width:100%; height:100%; object-fit:cover;
+      filter:sepia(.08) contrast(1.02) saturate(.85);
+      mix-blend-mode:multiply;
+      opacity:.55;
+    }
+    .hero-bg::after {
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 18% 30%, transparent 0%, var(--bg0) 80%),
+        linear-gradient(180deg, color-mix(in srgb,var(--bg0) 30%, transparent) 0%, var(--bg0) 85%);
+    }
+    /* the meridian line motif */
+    .meridians {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 0.5px), color-mix(in srgb, var(--accent) 26%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--accent) 26%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+    .hero .content { position:relative; z-index:3; }
+    .hero .kicker {
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--ink-mute);
+      padding:8px 14px; border:1px solid var(--accent-soft); border-radius:999px;
+      background:color-mix(in srgb, var(--bg2) 60%, transparent);
+    }
+    .hero .kicker .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); }
+    .hero h1 {
+      font-family:var(--display);
+      font-size:clamp(40px, 8vw, 96px); line-height:0.98; letter-spacing:-0.025em;
+      font-weight:500;
+      margin:24px 0 28px; max-width:18ch;
+    }
+    .hero h1 em { font-style:italic; color:var(--accent); font-weight:500; }
+    .hero .lede {
+      color:var(--ink1); font-size:clamp(18px, 1vw + 14px, 22px);
+      max-width:48ch; line-height:1.45;
+    }
+    .hero .ctas { margin-top:36px; display:flex; flex-wrap:wrap; gap:14px; }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      min-height:48px; padding:0 22px;
+      border-radius:999px; font-weight:500; font-size:15px;
+      text-decoration:none; transition:transform .2s ease, background .2s ease;
+      font-family:var(--body); letter-spacing:0.005em;
+    }
+    .btn-primary { background:var(--accent); color:var(--bg0); border:1px solid var(--accent); }
+    .btn-primary:hover { transform:translateY(-1px); background:#a93a17; }
+    .btn-ghost { color:var(--ink0); border:1px solid var(--line-strong); background:transparent; }
+    .btn-ghost:hover { border-color:var(--ink0); }
+    .btn .arr { transition:transform .25s ease; }
+    .btn:hover .arr { transform:translateX(3px); }
+
+    /* ───── SCROLL-RAIL with vertical meridian ───── */
+    main { position:relative; }
+    main::before {
+      content:""; position:absolute; left:50%; top:0; bottom:0; width:1px;
+      background:linear-gradient(180deg, transparent 0%, var(--accent-soft) 8%, var(--accent-soft) 92%, transparent 100%);
+      opacity:.45; z-index:0;
+    }
+    @media (max-width:760px){ main::before { display:none; } }
+
+    section.part { padding:clamp(80px, 12vw, 140px) 0; position:relative; z-index:2; }
+    .eyebrow {
+      font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+      text-transform:uppercase; color:var(--accent); margin-bottom:18px;
+      display:flex; align-items:center; gap:14px;
+    }
+    .eyebrow::before {
+      content:""; flex:0 0 28px; height:1px; background:var(--accent);
+    }
+    h2.part-title {
+      font-family:var(--display); font-weight:500;
+      font-size:clamp(30px, 4.6vw, 52px); line-height:1.06;
+      letter-spacing:-0.022em;
+      margin-bottom:28px; max-width:22ch;
+    }
+    h2.part-title em { font-style:italic; color:var(--accent); }
+    .part p { color:var(--ink1); margin-top:18px; max-width:60ch; }
+    .part p:first-of-type::first-letter {
+      font-family:var(--display); font-size:3.4em; line-height:.88;
+      float:left; padding:6px 12px 0 0; color:var(--accent);
+      font-weight:500; font-style:italic;
+    }
+    .part p cite {
+      font-style:italic; color:var(--ink0);
+      border-left:2px solid var(--accent); padding-left:14px;
+      display:block; margin:24px 0 28px; max-width:54ch;
+    }
+    .part figure {
+      margin:48px auto 0; max-width:640px;
+    }
+    .part figure img {
+      width:100%; height:auto; display:block;
+      border:1px solid var(--line); border-radius:4px;
+      box-shadow:0 12px 40px -20px rgba(28,42,58,.35);
+      filter:sepia(.06) contrast(1.02);
+    }
+    .part figure figcaption {
+      font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--ink-mute);
+      margin-top:14px; text-align:center; line-height:1.5;
+    }
+    .part .note {
+      font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--ink-mute);
+      margin-top:32px; padding-top:18px; border-top:1px dashed var(--line);
+      max-width:60ch;
+    }
+
+    /* ───── THREE PILLARS (Part II) ───── */
+    .pillars { display:grid; gap:1px; background:var(--line); border:1px solid var(--line);
+               margin-top:48px; }
+    @media (min-width:760px){ .pillars { grid-template-columns:repeat(3,1fr); } }
+    .pillars > div {
+      background:var(--bg1); padding:32px 28px;
+    }
+    .pillars h3 {
+      font-family:var(--display); font-weight:600;
+      font-size:clamp(22px, 2.2vw, 28px); letter-spacing:-0.015em;
+      margin-bottom:14px; color:var(--ink0); line-height:1.15;
+    }
+    .pillars h3 em { color:var(--accent); font-style:normal; }
+    .pillars p { color:var(--ink1); font-size:15px; line-height:1.55; max-width:none; }
+    .pillars p::first-letter { all:unset; }
+
+    /* ───── PULL QUOTE (Part III) ───── */
+    .pullquote {
+      background:var(--bg1);
+      border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+      padding:clamp(64px, 10vw, 110px) 0; text-align:center; position:relative; z-index:2;
+    }
+    .pullquote .eyebrow { justify-content:center; }
+    .pullquote .eyebrow::before { display:none; }
+    .pullquote blockquote {
+      font-family:var(--display); font-style:italic; font-weight:400;
+      font-size:clamp(28px, 4.8vw, 52px); line-height:1.18;
+      letter-spacing:-0.018em; max-width:22ch; margin:18px auto 0;
+      color:var(--ink0);
+    }
+    .pullquote blockquote em { font-style:normal; color:var(--accent); }
+    .pullquote .attribution {
+      font-family:var(--mono); font-size:11px; letter-spacing:.20em;
+      text-transform:uppercase; color:var(--ink-mute); margin-top:28px;
+    }
+    .pullquote .extra {
+      font-family:var(--display); font-style:italic; color:var(--ink1);
+      font-size:17px; max-width:54ch; margin:36px auto 0; line-height:1.6;
+    }
+    .pullquote .watch {
+      max-width:200px; margin:48px auto 0; display:block;
+      filter:sepia(.1) contrast(1.04);
+    }
+
+    /* ───── TIMELINE (Part IV) ───── */
+    .timeline { margin-top:48px; position:relative; }
+    .timeline::before {
+      content:""; position:absolute; left:88px; top:8px; bottom:8px; width:1px;
+      background:var(--accent-soft);
+    }
+    .tl-row {
+      display:grid; grid-template-columns:88px 1fr; gap:36px;
+      padding:22px 0; position:relative;
+    }
+    .tl-row::before {
+      content:""; position:absolute; left:84px; top:30px;
+      width:9px; height:9px; border-radius:50%; background:var(--accent);
+      box-shadow:0 0 0 3px var(--bg0);
+    }
+    .tl-row .date {
+      font-family:var(--mono); font-size:11.5px; letter-spacing:.10em;
+      text-transform:uppercase; color:var(--ink0); padding-top:4px;
+      line-height:1.4; font-weight:500;
+    }
+    .tl-row .body { padding-left:24px; }
+    .tl-row .body h4 {
+      font-family:var(--display); font-weight:500;
+      font-size:18px; line-height:1.3; letter-spacing:-0.005em;
+      color:var(--ink0); margin-bottom:6px;
+    }
+    .tl-row .body p {
+      font-size:15.5px; color:var(--ink1); line-height:1.55; max-width:55ch;
+      margin-top:0;
+    }
+    .tl-row .body p::first-letter { all:unset; }
+    @media (max-width:560px){
+      .timeline::before { left:66px; }
+      .tl-row { grid-template-columns:66px 1fr; gap:18px; }
+      .tl-row::before { left:62px; }
+      .tl-row .body { padding-left:14px; }
+    }
+
+    /* ───── MANIFESTO (Postscript) ───── */
+    .manifesto {
+      padding:clamp(96px, 14vw, 160px) 0; text-align:center;
+      background:var(--ink0); color:var(--bg0); position:relative; z-index:2;
+      overflow:hidden;
+    }
+    .manifesto::before {
+      content:""; position:absolute; inset:0; opacity:.18;
+      background:url('/assets/celestial.jpg') center/cover;
+      mix-blend-mode:multiply;
+    }
+    .manifesto::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, transparent 0%, var(--ink0) 90%);
+    }
+    .manifesto .narrow { position:relative; z-index:3; }
+    .manifesto .eyebrow { color:var(--accent-soft); justify-content:center; }
+    .manifesto .eyebrow::before { background:var(--accent-soft); }
+    .manifesto h2 {
+      font-family:var(--display); font-weight:500; font-style:italic;
+      font-size:clamp(32px, 5.2vw, 60px); line-height:1.08; letter-spacing:-0.022em;
+      color:var(--bg0); margin:0 auto 28px; max-width:18ch;
+    }
+    .manifesto p {
+      color:color-mix(in srgb, var(--bg0) 78%, var(--ink-mute));
+      max-width:54ch; margin:0 auto; font-size:18px; line-height:1.6;
+    }
+    .manifesto p::first-letter { all:unset; }
+
+    /* ───── CTA BAND ───── */
+    .cta-band {
+      padding:clamp(80px, 12vw, 130px) 0; text-align:center;
+      background:var(--bg1); border-top:1px solid var(--line);
+      position:relative; z-index:2;
+    }
+    .cta-band h2 {
+      font-family:var(--display); font-weight:500; font-style:italic;
+      font-size:clamp(28px, 4.4vw, 44px); line-height:1.12; letter-spacing:-0.015em;
+      max-width:24ch; margin:0 auto 20px;
+    }
+    .cta-band h2 em { font-style:normal; color:var(--accent); }
+    .cta-band p { color:var(--ink1); max-width:48ch; margin:0 auto; }
+    .cta-band p::first-letter { all:unset; }
+
+    /* ───── FOOTER ───── */
+    footer.bottom {
+      border-top:1px solid var(--line); padding:48px 0;
+      position:relative; z-index:2;
+    }
+    footer.bottom .row {
+      max-width:1100px; margin:0 auto; padding:0 clamp(20px,5vw,32px);
+      display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px;
+      align-items:flex-start;
+    }
+    footer.bottom .made {
+      font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--ink-mute);
+    }
+    footer.bottom .sources {
+      font-family:var(--body); font-size:13px; line-height:1.6;
+      color:var(--ink-mute); max-width:46ch;
+    }
+    footer.bottom .sources b { color:var(--ink0); font-weight:600; font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; display:block; margin-bottom:6px; }
+
+    /* reveal-on-scroll (very gentle) */
+    @media (prefers-reduced-motion:no-preference) {
+      .reveal { opacity:0; transform:translateY(20px);
+        animation:reveal .8s ease-out forwards;
+        animation-timeline:view(); animation-range:entry 0% cover 28%; }
+      @keyframes reveal { to { opacity:1; transform:translateY(0); } }
+    }
+
+    /* focus rings */
+    a:focus-visible, button:focus-visible {
+      outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="#" class="brand"><span class="sun">☉</span> A Brief History of Time Zones</a>
+  <span class="meta">AN EXPLAINER · IN <b>FIVE PARTS</b></span>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"><img src="/assets/world-1880.jpg" alt="A 19th-century world map, faintly aged"></div>
+  <div class="meridians"></div>
+  <div class="narrow content">
+    <span class="kicker"><span class="dot"></span>AN EXPLAINER · IN FIVE PARTS</span>
+    <h1>Once upon a time, <em>every town</em> had its own noon.</h1>
+    <p class="lede">How the world went from the height of the sun to a grid of 24 zones — and why a missed train in 1876 helped get us there.</p>
+    <div class="ctas">
+      <a href="#part-one" class="btn btn-primary">Start the story <span class="arr">→</span></a>
+      <a href="#part-five" class="btn btn-ghost">Skip to UTC</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- PART I -->
+  <section class="part reveal" id="part-one">
+    <div class="narrow">
+      <div class="eyebrow">I · Before the clock was shared</div>
+      <h2 class="part-title">Noon was wherever the sun was highest.</h2>
+      <p>For most of human history, time was a local question with a local answer. You looked up. When the sun reached its highest point in the sky, that was noon. Every town set its clocks by its own sky.</p>
+      <p><cite>Before rail, individual towns and cities kept time based on local noon — the moment the sun reached its highest point.</cite></p>
+      <p>A church steeple clock, a jeweller's window, a sundial on the courthouse lawn — these were the authorities. If it was noon in Montreal, it was 11:48 a.m. in Kingston and 11:35 a.m. in Toronto. Nobody minded much. Nobody was going very far, very fast.</p>
+      <figure>
+        <img src="/assets/psm-stdtime.jpg" alt="An 1884 chart comparing local solar time across U.S. cities against the new standard railway time.">
+        <figcaption>Standard railway time vs. local mean time, an 1884 schematic. ☉</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PART II -->
+  <section class="part reveal" id="part-two">
+    <div class="narrow">
+      <div class="eyebrow">II · Then came the trains</div>
+      <h2 class="part-title">The railroad <em>broke</em> local time.</h2>
+      <p>Trains moved faster than the sky. A schedule that worked in Boston was nonsense in Buffalo. Across North America, every railroad ran on its own clock — often the clock of its headquarters — and the country slid into a kind of horological chaos.</p>
+    </div>
+    <div class="wide">
+      <div class="pillars">
+        <div>
+          <h3><em>144</em> official times</h3>
+          <p>At one point North America had over a hundred different railway times in use simultaneously — a logistical nightmare for any passenger trying to make a transfer with a single ticket and a single watch.</p>
+        </div>
+        <div>
+          <h3>Clocks <em>in rows</em></h3>
+          <p>Some junctions served by several railroads kept one clock per company on the wall, each showing a slightly different time. The traveller's first job was to read the right one.</p>
+        </div>
+        <div>
+          <h3>Accidents <em>followed</em></h3>
+          <p>Trains from different companies sharing the same tracks sometimes mistimed their passings. The cost of disagreement was measured in wrecks, in dollars, and — too often — in lives.</p>
+        </div>
+      </div>
+    </div>
+    <div class="narrow">
+      <figure>
+        <img src="/assets/railway-clock.jpg" alt="A weathered antique railway station pendulum clock.">
+        <figcaption>A station-master's pendulum clock — the kind of authority a town once trusted absolutely.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PART III — pull quote -->
+  <section class="pullquote reveal" id="part-three">
+    <div class="narrow">
+      <div class="eyebrow">III · A man misses a train</div>
+      <blockquote>So he went home and <em>tried to fix time itself.</em></blockquote>
+      <div class="attribution">Sandford Fleming · Bandoran, Ireland · 1876</div>
+      <p class="extra">A Scottish-Canadian railway engineer arrived at an Irish station and discovered the timetable said "p.m." when he had read "a.m." He missed the train. His proposal: divide the world into 24 zones, each 15° of longitude wide, each offset from its neighbour by exactly one hour.</p>
+      <img class="watch" src="/assets/pocket-watch.jpg" alt="An antique open-face pocket watch.">
+    </div>
+  </section>
+
+  <!-- PART IV — timeline -->
+  <section class="part reveal" id="part-four">
+    <div class="narrow">
+      <div class="eyebrow">IV · How it actually happened</div>
+      <h2 class="part-title">The order of events — which is <em>not</em> the order you'd expect.</h2>
+      <p>Canadians give the credit to Fleming. Americans tend to credit Charles F. Dowd. The British remember Cleveland Abbe and the Royal Astronomer. The truth is the railroads moved first — and the diplomats followed.</p>
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="date">1840</div>
+          <div class="body">
+            <h4>Great Western adopts London time</h4>
+            <p>England's Great Western Railway becomes the first to run a single, unified clock across its entire network — a small administrative decision with very large consequences.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="date">1870</div>
+          <div class="body">
+            <h4>Dowd proposes four U.S. zones</h4>
+            <p>Charles F. Dowd, an educator in Saratoga Springs, sketches the first serious proposal for four standard time belts across the United States. Congress declines to act.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="date">1876</div>
+          <div class="body">
+            <h4>Fleming misses his train</h4>
+            <p>The infamous Bandoran timetable confusion. Fleming begins campaigning for a single, worldwide system of "Cosmic Time" anchored to a common prime meridian.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="date">Nov. 18, 1883</div>
+          <div class="body">
+            <h4>The Day of Two Noons</h4>
+            <p>North American railroads simultaneously reset their clocks to five new zones — Intercolonial, Eastern, Central, Mountain, Pacific. They do this themselves, without waiting for any government. Many towns experienced two noons that day: their local one, and the railroad's.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="date">Oct. 1884</div>
+          <div class="body">
+            <h4>The International Meridian Conference</h4>
+            <p>Twenty-five nations convene in Washington, D.C. and vote to anchor world time to a single prime meridian running through the Royal Observatory at Greenwich. France abstains, then quietly switches over twenty-seven years later.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="date">1918</div>
+          <div class="body">
+            <h4>Congress finally agrees</h4>
+            <p>The U.S. Standard Time Act formalizes by law what the railroads had done thirty-five years earlier. The federal government, for once, was the last to know.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Source: Canadian Encyclopedia, Smithsonian, Britannica, Royal Museums Greenwich.</p>
+    </div>
+  </section>
+
+  <!-- PART V — GMT / UTC -->
+  <section class="part reveal" id="part-five">
+    <div class="narrow">
+      <div class="eyebrow">V · GMT, and then UTC</div>
+      <h2 class="part-title">Why <em>Greenwich</em>? And what is UTC, really?</h2>
+      <p>At the 1884 conference in Washington, the world had to pick a starting line — a prime meridian, the 0° from which every other zone is counted. The British argued for Greenwich, partly because most of the world's shipping charts already used it. They won, 22 votes to 1, with France and Brazil abstaining.</p>
+      <p>Greenwich Mean Time (GMT) became the global reference. Mariners, postmasters, railwaymen and telegraph clerks all set their watches to it, and the rest of the world's zones were calibrated as offsets from that single line through south-east London.</p>
+      <p>Decades later, atomic clocks made "mean solar time" too imprecise for science. In 1972, GMT was effectively replaced by <strong>Coordinated Universal Time</strong> — UTC. The acronym is a diplomatic compromise: it's neither English (CUT) nor French (TUC). UTC is what your phone, your GPS, every airline and every server on the internet quietly agree on, under the hood.</p>
+      <p>The local noon you'd see by looking straight up is still there. It just isn't the boss anymore.</p>
+      <figure>
+        <img src="/assets/meridian-conf.jpg" alt="An archival illustration related to the International Meridian Conference of 1884.">
+        <figcaption>The International Meridian Conference, Washington D.C., October 1884.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- POSTSCRIPT -->
+  <section class="manifesto reveal" id="postscript">
+    <div class="narrow">
+      <div class="eyebrow">Postscript</div>
+      <h2>Time zones are a story about agreement.</h2>
+      <p>Nothing in nature draws a line down the middle of Indiana. Time zones exist because enough people — railroad clerks, engineers, diplomats, governments — agreed to pretend the sun was in the same place across a thousand-mile band. It is one of the more successful made-up things in human history. And it started, more or less, with a man and a missed train.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band reveal">
+    <div class="narrow">
+      <h2><em>Curious</em> about the map?</h2>
+      <p>Open a world time-zone map and notice the wiggles. Every wiggle is a story — a border, a vote, a compromise between the sky and the schedule.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="row">
+    <div class="made">Made for @marmo · 2026‑05‑14 · ☉</div>
+    <div class="sources">
+      <b>Sources</b>
+      The Canadian Encyclopedia; Smithsonian Magazine; Britannica; Royal Museums Greenwich; Webexhibits.org; Wikipedia (Time zone, Sandford Fleming, International Meridian Conference).
+      All historical illustrations sourced from Wikimedia Commons, public domain.
+    </div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(28,42,58,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#e0aa93;font:11px/1 'JetBrains Mono','Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
